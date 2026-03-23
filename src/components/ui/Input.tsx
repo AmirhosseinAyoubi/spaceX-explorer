@@ -32,13 +32,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         ref={ref}
         aria-invalid={error || undefined}
         className={clsx(
-          "w-full rounded-xl border bg-surface-alt/50 text-foreground transition-colors",
+          "w-full rounded-xl border bg-surface-alt/50 text-foreground",
+          "transition-all duration-200 ease-out",
           "placeholder:text-muted",
-          "focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand",
+          "focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand/70 focus:bg-surface",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           error
             ? "border-danger focus:ring-danger/50 focus:border-danger"
-            : "border-border hover:border-muted",
+            : "border-border hover:border-muted hover:bg-surface-alt/80",
           sizeStyles[inputSize],
           icon && "pl-9",
           className,

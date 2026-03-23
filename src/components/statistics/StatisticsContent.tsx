@@ -11,6 +11,10 @@ import { LaunchesPerYearChart } from "./LaunchesPerYearChart";
 import { SuccessRateChart } from "./SuccessRateChart";
 import { DistributionChart } from "./DistributionChart";
 
+// TODO: Add interactive chart tooltips with detailed launch info on hover.
+// TODO: Add rocket-specific success rate breakdown chart.
+// TODO: Add launchpad utilization chart showing launches per pad over time.
+// TODO: Add date range filter to scope statistics to a specific time period.
 export function StatisticsContent() {
   const { data: stats, isLoading, isError, error, refetch } = useStatistics();
 

@@ -4,6 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 import { Label, Text } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
+
+// TODO: Add filter presets (e.g. "Recent failures", "Starlink missions", "Crewed flights")
+// for common filter combinations users frequently search for.
+// TODO: Persist last-used filters in localStorage for returning users.
+
 import type { LaunchFilters as LaunchFiltersType } from "@/modules/launches/types";
 import { FilterContent } from "./FilterContent";
 import { MobileFilterModal } from "./MobileFilterModal";

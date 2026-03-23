@@ -19,6 +19,7 @@ interface ThemeContextValue {
   resolvedTheme: "light" | "dark";
   setTheme: (theme: Theme) => void;
   toggle: () => void;
+  mounted: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -37,9 +38,6 @@ function resolveTheme(theme: Theme): "light" | "dark" {
   return theme === "system" ? getSystemTheme() : theme;
 }
 
-
-
-// This avoids modifying <html> attributes no hydration mismatch
 function applyThemeStyle(theme: Theme) {
   const existing = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
 
@@ -56,57 +54,46 @@ function applyThemeStyle(theme: Theme) {
   }
 }
 
-function readStoredTheme(): Theme {
-  if (typeof window === "undefined") return "system";
-  return (localStorage.getItem(STORAGE_KEY) as Theme) ?? "system";
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(() =>
-    resolveTheme(readStoredTheme()),
-  );
 
+  const [mounted, setMounted] = useState(false);
+  const [theme, setThemeState] = useState<Theme>("system");
+  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("dark");
+
+  // Read stored theme on mount
   useLayoutEffect(() => {
-    applyThemeStyle(theme);
+    const stored = (localStorage.getItem(STORAGE_KEY) as Theme) ?? "system";
+    setThemeState(stored);
+    setResolvedTheme(resolveTheme(stored));
+    applyThemeStyle(stored);
     setMounted(true);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useLayoutEffect(() => {
-    if (!mounted) return;
-    applyThemeStyle(theme);
-  }, [theme, mounted]);
-
-  // Listen for system theme changes
   useEffect(() => {
-    if (!mounted) return;
-
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
     const handler = () => {
       if (theme === "system") {
         setResolvedTheme(getSystemTheme());
       }
     };
-
     mql.addEventListener("change", handler);
     return () => mql.removeEventListener("change", handler);
-  }, [theme, mounted]);
+  }, [theme]);
 
   const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
-    localStorage.setItem(STORAGE_KEY, newTheme);
     setResolvedTheme(resolveTheme(newTheme));
+    localStorage.setItem(STORAGE_KEY, newTheme);
+    applyThemeStyle(newTheme);
   }, []);
 
   const toggle = useCallback(() => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme, setTheme]);
 
-  const value = useMemo(
-    () => (mounted ? { theme, resolvedTheme, setTheme, toggle } : null),
-    [mounted, theme, resolvedTheme, setTheme, toggle],
+  const value = useMemo<ThemeContextValue>(
+    () => ({ theme, resolvedTheme, setTheme, toggle, mounted }),
+    [theme, resolvedTheme, setTheme, toggle, mounted],
   );
 
   return (
@@ -117,14 +104,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 }
 
 const NOOP = () => {};
-const DEFAULT_THEME: ThemeContextValue = {
-  theme: "system",
-  resolvedTheme: "dark",
-  setTheme: NOOP,
-  toggle: NOOP,
-};
 
 export function useTheme(): ThemeContextValue {
-  const ctx = useContext(ThemeContext);
-  return ctx ?? DEFAULT_THEME;
+  return useContext(ThemeContext) ?? {
+    theme: "system",
+    resolvedTheme: "dark",
+    setTheme: NOOP,
+    toggle: NOOP,
+    mounted: false,
+  };
 }

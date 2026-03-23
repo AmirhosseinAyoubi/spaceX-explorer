@@ -1,3 +1,6 @@
+// TODO: Add endpoints for /payloads/:id and /cores/:id when those
+// features are implemented in launch detail view.
+// TODO: Add /crew/:id endpoint for crew member details.
 export const ENDPOINTS = {
   launches: {
     query: "/launches/query",

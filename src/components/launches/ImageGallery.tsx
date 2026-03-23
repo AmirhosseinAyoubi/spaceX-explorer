@@ -6,6 +6,9 @@ import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/2
 import { IconButton } from "@/components/ui/IconButton";
 import { Text } from "@/components/ui/Typography";
 
+// TODO: Add touch swipe gestures for mobile lightbox navigation (left/right swipe).
+// TODO: Preload adjacent images in lightbox for instant navigation transitions.
+// TODO: Add pinch-to-zoom support in lightbox for high-res image viewing.
 interface ImageGalleryProps {
   images: string[];
   alt: string;

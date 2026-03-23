@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import clsx from "clsx";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { getAllLaunches } from "@/modules/launches/api";
 import { Text } from "@/components/ui/Typography";
@@ -14,6 +15,7 @@ interface LaunchPickerProps {
   excludeId: string | null;
 }
 
+// TODO: Add fuzzy search for more forgiving mission name matching.
 export function LaunchPicker({
   selectedId,
   onSelect,
@@ -29,8 +31,17 @@ export function LaunchPicker({
     staleTime: 5 * 60 * 1000,
   });
 
+  const suggestions = useMemo(() => {
+    if (!allLaunches) return [];
+    return allLaunches
+      .filter((l) => l.id !== excludeId)
+      .sort((a, b) => new Date(b.date_utc).getTime() - new Date(a.date_utc).getTime())
+      .slice(0, 6);
+  }, [allLaunches, excludeId]);
+
   const filtered = useMemo(() => {
-    if (!allLaunches || !search.trim()) return [];
+    if (!allLaunches) return [];
+    if (!search.trim()) return suggestions;
     const q = search.toLowerCase();
     return allLaunches
       .filter(
@@ -39,7 +50,7 @@ export function LaunchPicker({
           l.name.toLowerCase().includes(q),
       )
       .slice(0, 8);
-  }, [allLaunches, search, excludeId]);
+  }, [allLaunches, search, excludeId, suggestions]);
 
   const selected = allLaunches?.find((l) => l.id === selectedId);
 
@@ -134,8 +145,15 @@ export function LaunchPicker({
           id="launch-listbox"
           role="listbox"
           aria-label="Search results"
-          className="absolute top-full left-0 z-50 mt-1 w-full rounded-xl border border-border bg-surface py-1 shadow-xl max-h-60 overflow-auto"
+          className="absolute top-full left-0 z-50 mt-1 w-full rounded-xl border border-border bg-surface py-1 shadow-xl shadow-black/10 max-h-60 overflow-auto"
         >
+          {!search.trim() && (
+            <li className="px-3 py-1.5" aria-hidden="true">
+              <Text size="xs" muted className="uppercase tracking-wider">
+                Recent launches
+              </Text>
+            </li>
+          )}
           {filtered.map((launch, index) => (
             <li
               key={launch.id}
@@ -143,11 +161,12 @@ export function LaunchPicker({
               role="option"
               aria-selected={index === activeIndex}
               onClick={() => selectItem(launch.id)}
-              className={`flex items-center justify-between px-3 py-2 cursor-pointer text-sm transition-colors ${
+              className={clsx(
+                "flex items-center justify-between px-3 py-2 cursor-pointer text-sm transition-colors",
                 index === activeIndex
                   ? "bg-surface-hover text-foreground"
-                  : "hover:bg-surface-hover"
-              }`}
+                  : "hover:bg-surface-hover",
+              )}
             >
               <Text as="span" size="sm" className="truncate">
                 {launch.name}

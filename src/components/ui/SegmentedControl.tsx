@@ -104,7 +104,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             onKeyDown={handleKeyDown}
             className={clsx(
-              "relative z-10 flex-1 flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors duration-200",
+              "relative z-10 flex-1 flex items-center justify-center gap-1.5 rounded-lg font-semibold cursor-pointer transition-colors duration-200",
               size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3 py-1.5 text-sm",
               isActive ? "text-white" : "text-muted hover:text-foreground",
             )}

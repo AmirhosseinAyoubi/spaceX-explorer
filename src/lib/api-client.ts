@@ -11,6 +11,7 @@ export class ApiError extends Error {
   }
 }
 
+// TODO: Implement retry with exponential backoff for 429/5xx responses.
 async function request<T>(
   url: string,
   options?: RequestInit,

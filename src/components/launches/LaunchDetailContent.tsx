@@ -21,6 +21,10 @@ interface LaunchDetailContentProps {
   id: string;
 }
 
+// TODO: Add crew member details section when crew data is available.
+// TODO: Add core reuse history (number of flights, landing outcomes) from /cores/:id.
+// TODO: Add payload details (orbit, mass, customers) from /payloads/:id.
+// TODO: Add "next/previous launch" navigation for sequential browsing.
 export function LaunchDetailContent({ id }: LaunchDetailContentProps) {
   const { data: launch, isLoading, isError, error, refetch } = useLaunch(id);
   const { data: rocket } = useRocket(launch?.rocket);

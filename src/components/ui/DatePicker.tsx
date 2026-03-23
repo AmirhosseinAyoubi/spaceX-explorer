@@ -211,11 +211,12 @@ function DatePicker({
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
         className={clsx(
-          "flex w-full items-center gap-2 rounded-lg border px-3 h-9 text-sm transition-colors",
+          "flex w-full items-center gap-2 rounded-xl border px-3 h-9 text-sm cursor-pointer",
+          "transition-all duration-200 ease-out",
           "bg-surface focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand",
           open
             ? "border-brand ring-2 ring-brand/50"
-            : "border-border hover:border-muted",
+            : "border-border hover:border-muted/70",
           value ? "text-foreground" : "text-muted",
         )}
       >

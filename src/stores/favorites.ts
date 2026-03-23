@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
+// TODO: Add max favorites limit with user notification to prevent unbounded
+// TODO: Add export/import functionality for favorites (JSON download/upload)
 interface FavoritesState {
   ids: string[];
   toggle: (id: string) => void;

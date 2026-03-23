@@ -37,6 +37,8 @@ function getColumnCount(width: number): number {
   return 1;
 }
 
+// TODO: Debounce the resize handler to reduce layout thrashing
+
 function useColumnCount(): number {
   const [cols, setCols] = useState(() =>
     typeof window !== "undefined" ? getColumnCount(window.innerWidth) : 4,

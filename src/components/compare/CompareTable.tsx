@@ -77,6 +77,9 @@ interface CompareTableProps {
   };
 }
 
+// TODO: Highlight "winning" values (e.g. higher success rate, lower cost)
+// with subtle color coding to make differences more scannable.
+// TODO: Add payload comparison data (orbit, mass) when payload IDs are available.
 export function CompareTable({ left, right }: CompareTableProps) {
   return (
     <Card padding="md">

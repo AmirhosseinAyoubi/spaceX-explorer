@@ -33,8 +33,8 @@ export function Header() {
     return () => document.removeEventListener("keydown", handler);
   }, [mobileOpen, closeMobile]);
 
-  const { resolvedTheme, toggle } = useTheme();
-  const themeToggle = (
+  const { resolvedTheme, toggle, mounted } = useTheme();
+  const themeToggle = mounted ? (
     <IconButton
       icon={resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
       label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
@@ -42,6 +42,8 @@ export function Header() {
       size="md"
       onClick={toggle}
     />
+  ) : (
+    <div className="h-9 w-9" />
   );
 
   return (

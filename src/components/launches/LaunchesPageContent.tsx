@@ -34,7 +34,6 @@ export function LaunchesPageContent({ initialFilters }: LaunchesPageContentProps
     (newFilters: LaunchFiltersType) => {
       setFiltersState(newFilters);
 
-      // Sync to URL
       const params = new URLSearchParams();
       for (const key of PARAM_KEYS) {
         const val = newFilters[key];

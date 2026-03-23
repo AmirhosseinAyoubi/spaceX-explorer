@@ -13,6 +13,9 @@ import { LaunchCard } from "@/components/launches/LaunchCard";
 import { LaunchCardSkeleton } from "@/components/launches/LaunchCardSkeleton";
 import type { Launch } from "@/modules/launches/types";
 
+// TODO: Add drag-and-drop reordering for favorites list.
+// TODO: Add sort/filter controls for favorites (by date, name, status).
+// TODO: Add "select all" / bulk remove functionality.
 export function FavoritesContent() {
   const { ids } = useFavoritesStore();
 

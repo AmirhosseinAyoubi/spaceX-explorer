@@ -13,6 +13,9 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LaunchPicker } from "./LaunchPicker";
 import { CompareTable } from "./CompareTable";
 
+// TODO: Add a swap button to quickly exchange Launch A and Launch B.
+// TODO: Support comparing more than 2 launches (multi-launch comparison table).
+// TODO: Add a "share comparison" button that copies the current URL to clipboard.
 export function CompareContent() {
   const searchParams = useSearchParams();
   const router = useRouter();

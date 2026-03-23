@@ -28,6 +28,9 @@ export const metadata: Metadata = {
 
 const themeScript = `(function(){try{var t=localStorage.getItem("spacex-theme");if(t&&t!=="system"){var s=document.createElement("style");s.id="theme-override";s.textContent=t==="dark"?${JSON.stringify(DARK_CSS)}:${JSON.stringify(LIGHT_CSS)};document.head.appendChild(s)}}catch(e){}})()`;
 
+// TODO: Register a service worker for offline support — cache favorites data
+// and previously viewed launches so the app works without network connectivity.
+// TODO: Add global error boundary with a user-friendly fallback UI.
 export default function RootLayout({
   children,
 }: Readonly<{

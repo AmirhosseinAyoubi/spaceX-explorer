@@ -24,6 +24,8 @@ function formatDate(dateStr: string): string {
   });
 }
 
+// TODO: Add countdown timer for upcoming launches (days/hours/minutes to launch).
+// TODO: Show rocket name as a secondary label (requires joining with /rockets/:id).
 export const LaunchCard = memo(function LaunchCard({ launch }: LaunchCardProps) {
   const isFavorite = useIsFavorite(launch.id);
   const toggle = useFavoritesStore((s) => s.toggle);
@@ -35,7 +37,7 @@ export const LaunchCard = memo(function LaunchCard({ launch }: LaunchCardProps) 
         className="block"
         aria-label={`View details for ${launch.name}`}
       >
-        <div className="rounded-2xl border border-border bg-surface overflow-hidden shadow-sm transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1.5 group-hover:shadow-lg group-hover:shadow-brand/10 group-hover:border-brand/20">
+        <div className="rounded-2xl border border-border bg-surface overflow-hidden shadow-sm will-change-transform transition-all duration-[400ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-2 group-hover:shadow-xl group-hover:shadow-brand/10 group-hover:border-brand/25">
           {/* Patch image area */}
           <div className="relative h-44 patch-gradient flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
@@ -53,7 +55,7 @@ export const LaunchCard = memo(function LaunchCard({ launch }: LaunchCardProps) 
                 width={120}
                 height={120}
                 loading="lazy"
-                className="relative z-10 object-contain p-4 drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-110"
+                className="relative z-10 object-contain p-4 drop-shadow-md will-change-transform transition-transform duration-[600ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110"
               />
             ) : (
               <div className="relative z-10 flex flex-col items-center gap-2 text-muted/40">
@@ -87,7 +89,7 @@ export const LaunchCard = memo(function LaunchCard({ launch }: LaunchCardProps) 
                 as="h3"
                 size="sm"
                 weight="semibold"
-                className="line-clamp-1 group-hover:text-brand transition-colors"
+                className="line-clamp-1 group-hover:text-brand transition-colors duration-300"
               >
                 {launch.name}
               </Text>
@@ -110,7 +112,7 @@ export const LaunchCard = memo(function LaunchCard({ launch }: LaunchCardProps) 
       </Link>
 
       {/* Favorite button */}
-      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
+      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 ease-out">
         <IconButton
           icon={
             isFavorite ? (
