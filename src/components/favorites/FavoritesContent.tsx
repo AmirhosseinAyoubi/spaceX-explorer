@@ -3,7 +3,7 @@
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { useQueries } from "@tanstack/react-query";
 import { getLaunchById } from "@/modules/launches/api";
-import { useFavoritesStore } from "@/stores/favorites";
+import { useFavoritesStore, useFavoritesHydrated } from "@/stores/favorites";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
@@ -17,6 +17,7 @@ import type { Launch } from "@/modules/launches/types";
 // TODO: Add sort/filter controls for favorites (by date, name, status).
 // TODO: Add "select all" / bulk remove functionality.
 export function FavoritesContent() {
+  const hydrated = useFavoritesHydrated();
   const { ids } = useFavoritesStore();
 
   const queries = useQueries({
@@ -27,7 +28,7 @@ export function FavoritesContent() {
     })),
   });
 
-  const isLoading = queries.some((q) => q.isLoading);
+  const isLoading = !hydrated || queries.some((q) => q.isLoading);
   const launches = queries
     .filter((q) => q.isSuccess && q.data)
     .map((q) => q.data as Launch);
@@ -37,14 +38,20 @@ export function FavoritesContent() {
       <Container>
         <div className="mb-6">
           <Heading as="h1">Favorites</Heading>
-          {ids.length > 0 && (
+          {hydrated && ids.length > 0 && (
             <Text muted size="sm" className="mt-1">
               {ids.length} {ids.length === 1 ? "launch" : "launches"} saved
             </Text>
           )}
         </div>
 
-        {ids.length === 0 ? (
+        {!hydrated ? (
+          <LaunchGrid>
+            {Array.from({ length: 4 }).map((_, i) => (
+              <LaunchCardSkeleton key={i} />
+            ))}
+          </LaunchGrid>
+        ) : ids.length === 0 ? (
           <EmptyState
             icon={<HeartIcon />}
             title="No favorites yet"

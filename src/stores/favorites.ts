@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
@@ -33,7 +34,23 @@ export const useFavoritesStore = create<FavoritesState>()(
   ),
 );
 
-//use this in components to avoid full-store re-renders
+export function useFavoritesHydrated(): boolean {
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    const unsub = useFavoritesStore.persist.onFinishHydration(() => {
+      setHydrated(true);
+    });
+    if (useFavoritesStore.persist.hasHydrated()) {
+      setHydrated(true);
+    }
+    return unsub;
+  }, []);
+
+  return hydrated;
+}
+
+// Use this in components to avoid full-store re-renders
 export function useIsFavorite(id: string): boolean {
   return useFavoritesStore((state) => state.ids.includes(id));
 }

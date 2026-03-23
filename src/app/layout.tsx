@@ -30,7 +30,6 @@ const themeScript = `(function(){try{var t=localStorage.getItem("spacex-theme");
 
 // TODO: Register a service worker for offline support — cache favorites data
 // and previously viewed launches so the app works without network connectivity.
-// TODO: Add global error boundary with a user-friendly fallback UI.
 export default function RootLayout({
   children,
 }: Readonly<{
