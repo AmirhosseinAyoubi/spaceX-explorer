@@ -7,6 +7,7 @@
   --color-brand-light: var(--brand-light);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-alt: var(--surface-alt);
   --color-border: var(--border-color);
   --color-muted: var(--muted);
   --color-success: var(--success);
@@ -16,33 +17,47 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Light theme */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --brand: #1d4ed8;
-  --brand-light: #3b82f6;
+  --background: #eef2f7;
+  --foreground: #1a1e2e;
+  --brand: #6366f1;
+  --brand-light: #818cf8;
   --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --border-color: #e2e8f0;
-  --muted: #64748b;
-  --success: #16a34a;
-  --danger: #dc2626;
-  --warning: #d97706;
+  --surface-hover: #f5f7fa;
+  --surface-alt: #f0f2f8;
+  --border-color: #d8dce8;
+  --muted: #6b7394;
+  --success: #10b981;
+  --danger: #f43f5e;
+  --warning: #f59e0b;
+  --patch-from: var(--surface-alt);
+  --patch-to: var(--surface-hover);
+  --nebula-1: rgba(99, 102, 241, 0.13);
+  --nebula-2: rgba(168, 85, 247, 0.1);
+  --nebula-3: rgba(59, 130, 246, 0.1);
 }
 
+/* System preference */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #030712;
-    --foreground: #f1f5f9;
-    --brand: #3b82f6;
-    --brand-light: #60a5fa;
-    --surface: #111827;
-    --surface-hover: #1e293b;
-    --border-color: #1e293b;
-    --muted: #94a3b8;
-    --success: #22c55e;
-    --danger: #ef4444;
-    --warning: #f59e0b;
+    --background: #05060e;
+    --foreground: #f0f2f8;
+    --brand: #818cf8;
+    --brand-light: #a5b4fc;
+    --surface: #12152a;
+    --surface-hover: #1a1e38;
+    --surface-alt: #161a32;
+    --border-color: #2a2f4a;
+    --muted: #7a82a6;
+    --success: #34d399;
+    --danger: #fb7185;
+    --warning: #fbbf24;
+    --patch-from: #161a32;
+    --patch-to: #0e1022;
+    --nebula-1: rgba(99, 102, 241, 0.18);
+    --nebula-2: rgba(168, 85, 247, 0.14);
+    --nebula-3: rgba(56, 189, 248, 0.13);
   }
 }
 
@@ -87,10 +102,89 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    var(--surface) 25%,
+    var(--surface-alt) 25%,
     var(--surface-hover) 50%,
-    var(--surface) 75%
+    var(--surface-alt) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Card patch area gradient */
+.patch-gradient {
+  background: linear-gradient(135deg, var(--patch-from) 0%, var(--patch-to) 100%);
+}
+
+/* Space background — nebula blobs */
+
+@keyframes nebulaDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33%      { transform: translate(80px, -50px) scale(1.15) rotate(2deg); }
+  66%      { transform: translate(-40px, 40px) scale(0.9) rotate(-1deg); }
+}
+
+@keyframes nebulaDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  25%      { transform: translate(-60px, 60px) scale(1.1) rotate(-3deg); }
+  50%      { transform: translate(-20px, 30px) scale(0.95) rotate(1deg); }
+  75%      { transform: translate(50px, -20px) scale(1.05) rotate(2deg); }
+}
+
+@keyframes nebulaDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50%      { transform: translate(40px, 50px) scale(1.12) rotate(4deg); }
+}
+
+.nebula-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  opacity: 1;
+  transition: background 0.5s ease;
+}
+
+/* Nebula colors */
+.nebula-1 {
+  width: 700px;
+  height: 550px;
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(ellipse, var(--nebula-1), transparent 70%);
+  animation: nebulaDrift1 25s ease-in-out infinite;
+}
+
+.nebula-2 {
+  width: 600px;
+  height: 650px;
+  top: 25%;
+  right: -10%;
+  background: radial-gradient(ellipse, var(--nebula-2), transparent 70%);
+  animation: nebulaDrift2 32s ease-in-out infinite;
+}
+
+.nebula-3 {
+  width: 650px;
+  height: 500px;
+  bottom: -8%;
+  left: 15%;
+  background: radial-gradient(ellipse, var(--nebula-3), transparent 70%);
+  animation: nebulaDrift3 22s ease-in-out infinite;
+}
+
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nebula-blob {
+    animation: none !important;
+  }
 }

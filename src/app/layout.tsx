@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { DARK_CSS, LIGHT_CSS } from "@/lib/theme-vars";
 import { Providers } from "@/lib/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SpaceBackground } from "@/components/ui/SpaceBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,6 +26,8 @@ export const metadata: Metadata = {
     "Explore SpaceX launches, rockets, and launchpads.",
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem("spacex-theme");if(t&&t!=="system"){var s=document.createElement("style");s.id="theme-override";s.textContent=t==="dark"?${JSON.stringify(DARK_CSS)}:${JSON.stringify(LIGHT_CSS)};document.head.appendChild(s)}}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,10 +38,20 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white focus:text-sm focus:font-medium focus:shadow-lg"
+          >
+            Skip to content
+          </a>
+          <SpaceBackground />
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1 relative z-10">{children}</main>
           <Footer />
         </Providers>
       </body>

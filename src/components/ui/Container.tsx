@@ -1,9 +1,10 @@
 import clsx from "clsx";
-import type { HTMLAttributes, ReactNode } from "react";
+import { type ElementType, type HTMLAttributes, type ReactNode, createElement } from "react";
 
 type ContainerSize = "sm" | "md" | "lg" | "xl" | "full";
 
-interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
+interface ContainerProps extends HTMLAttributes<HTMLElement> {
+  as?: ElementType;
   size?: ContainerSize;
   children: ReactNode;
 }
@@ -17,21 +18,22 @@ const sizeStyles: Record<ContainerSize, string> = {
 };
 
 export function Container({
+  as = "div",
   size = "lg",
   className,
   children,
   ...props
 }: ContainerProps) {
-  return (
-    <div
-      className={clsx(
+  return createElement(
+    as,
+    {
+      className: clsx(
         "mx-auto w-full px-4 sm:px-6 lg:px-8",
         sizeStyles[size],
         className,
-      )}
-      {...props}
-    >
-      {children}
-    </div>
+      ),
+      ...props,
+    },
+    children,
   );
 }
