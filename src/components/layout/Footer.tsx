@@ -4,7 +4,7 @@ import { ExternalLink } from "@/components/ui/NavLink";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface/50 mt-auto">
+    <footer className="border-t border-border/60 bg-surface/40 mt-auto">
       <Container>
         <div className="flex flex-col items-center justify-between gap-2 py-6 sm:flex-row">
           <Text size="xs" muted>

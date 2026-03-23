@@ -3,33 +3,26 @@ import { persist, createJSONStorage } from "zustand/middleware";
 
 interface FavoritesState {
   ids: string[];
-  add: (id: string) => void;
-  remove: (id: string) => void;
   toggle: (id: string) => void;
-  has: (id: string) => boolean;
+  remove: (id: string) => void;
+  clear: () => void;
 }
 
 export const useFavoritesStore = create<FavoritesState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       ids: [],
-      add: (id) =>
+      toggle: (id) =>
         set((state) => ({
-          ids: state.ids.includes(id) ? state.ids : [...state.ids, id],
+          ids: state.ids.includes(id)
+            ? state.ids.filter((fid) => fid !== id)
+            : [...state.ids, id],
         })),
       remove: (id) =>
         set((state) => ({
           ids: state.ids.filter((fid) => fid !== id),
         })),
-      toggle: (id) => {
-        const { ids } = get();
-        if (ids.includes(id)) {
-          set({ ids: ids.filter((fid) => fid !== id) });
-        } else {
-          set({ ids: [...ids, id] });
-        }
-      },
-      has: (id) => get().ids.includes(id),
+      clear: () => set({ ids: [] }),
     }),
     {
       name: "spacex-favorites",
@@ -37,3 +30,8 @@ export const useFavoritesStore = create<FavoritesState>()(
     },
   ),
 );
+
+//use this in components to avoid full-store re-renders
+export function useIsFavorite(id: string): boolean {
+  return useFavoritesStore((state) => state.ids.includes(id));
+}
