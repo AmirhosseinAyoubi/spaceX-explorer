@@ -6,14 +6,15 @@ import type { Launch, LaunchQuery } from "./types";
 export function queryLaunches(
   query: LaunchQuery = {},
   options: QueryOptions = {},
+  signal?: AbortSignal,
 ): Promise<PaginatedResponse<Launch>> {
-  return post(ENDPOINTS.launches.query, { query, options });
+  return post(ENDPOINTS.launches.query, { query, options }, signal);
 }
 
-export function getLaunchById(id: string): Promise<Launch> {
-  return get(ENDPOINTS.launches.byId(id));
+export function getLaunchById(id: string, signal?: AbortSignal): Promise<Launch> {
+  return get(ENDPOINTS.launches.byId(id), signal);
 }
 
-export function getAllLaunches(): Promise<Launch[]> {
-  return get(ENDPOINTS.launches.all);
+export function getAllLaunches(signal?: AbortSignal): Promise<Launch[]> {
+  return get(ENDPOINTS.launches.all, signal);
 }

@@ -11,8 +11,12 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, options);
+async function request<T>(
+  url: string,
+  options?: RequestInit,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(url, { ...options, signal });
 
   if (!response.ok) {
     throw new ApiError(
@@ -24,14 +28,22 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
   return response.json();
 }
 
-export function get<T>(path: string): Promise<T> {
-  return request(`${BASE_URL}${path}`);
+export function get<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request(`${BASE_URL}${path}`, undefined, signal);
 }
 
-export function post<T>(path: string, body: unknown): Promise<T> {
-  return request(`${BASE_URL}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+export function post<T>(
+  path: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  return request(
+    `${BASE_URL}${path}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+    signal,
+  );
 }
