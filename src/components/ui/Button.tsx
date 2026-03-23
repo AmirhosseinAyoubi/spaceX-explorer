@@ -16,13 +16,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-white hover:bg-brand-light shadow-sm active:scale-[0.98]",
+    "bg-brand text-white hover:bg-brand-light shadow-sm shadow-brand/20 active:scale-[0.98]",
   secondary:
     "bg-surface text-foreground border border-border hover:bg-surface-hover active:scale-[0.98]",
   ghost:
-    "text-foreground hover:bg-surface-hover active:scale-[0.98]",
+    "text-muted hover:text-foreground hover:bg-surface-alt active:scale-[0.98]",
   danger:
-    "bg-danger text-white hover:bg-red-700 shadow-sm active:scale-[0.98]",
+    "bg-danger text-white hover:brightness-110 shadow-sm active:scale-[0.98]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

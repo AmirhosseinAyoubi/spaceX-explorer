@@ -10,17 +10,17 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  success: "bg-success/15 text-success border-success/25",
-  failure: "bg-danger/15 text-danger border-danger/25",
-  upcoming: "bg-warning/15 text-warning border-warning/25",
-  default: "bg-muted/15 text-muted border-muted/25",
+  success: "bg-success/10 text-success ring-success/20",
+  failure: "bg-danger/10 text-danger ring-danger/20",
+  upcoming: "bg-brand/10 text-brand ring-brand/20",
+  default: "bg-muted/10 text-muted ring-muted/20",
 };
 
 export function Badge({ variant = "default", children, className }: BadgeProps) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center shrink-0 rounded-full ring-1 ring-inset px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
         variantStyles[variant],
         className,
       )}

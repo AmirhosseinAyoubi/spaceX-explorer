@@ -1,16 +1,166 @@
 "use client";
 
-import { forwardRef, type SelectHTMLAttributes } from "react";
+import {
+  forwardRef,
+  useId,
+  useState,
+  useRef,
+  useEffect,
+  type SelectHTMLAttributes,
+  type ReactNode,
+} from "react";
 import clsx from "clsx";
+import { ChevronDownIcon, CheckIcon } from "@heroicons/react/24/outline";
+import { Text } from "./Typography";
 
-type SelectSize = "sm" | "md" | "lg";
+interface SelectOption {
+  value: string;
+  label: string;
+  icon?: ReactNode;
+}
+
+interface CustomSelectProps {
+  options: SelectOption[];
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+  "aria-label"?: string;
+}
+
+const sizeStyles = {
+  sm: "h-8 text-xs px-2.5",
+  md: "h-10 text-sm px-3",
+  lg: "h-12 text-base px-4",
+};
+
+export function CustomSelect({
+  options,
+  value,
+  onChange,
+  placeholder = "Select...",
+  size = "md",
+  className,
+  "aria-label": ariaLabel,
+}: CustomSelectProps) {
+  const listboxId = useId();
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const selectedOption = options.find((o) => o.value === value);
+
+  // Close on outside click
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [open]);
+
+  // Close on Escape
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className={clsx("relative", className)}>
+      <button
+        type="button"
+        role="combobox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        onClick={() => setOpen((o) => !o)}
+        className={clsx(
+          "flex w-full items-center justify-between gap-2 rounded-xl border transition-colors",
+          "bg-surface-alt/50 focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand",
+          open ? "border-brand ring-2 ring-brand/50" : "border-border hover:border-muted",
+          sizeStyles[size],
+        )}
+      >
+        <span className={clsx("truncate", selectedOption ? "text-foreground" : "text-muted")}>
+          {selectedOption?.label ?? placeholder}
+        </span>
+        <ChevronDownIcon
+          className={clsx(
+            "h-4 w-4 shrink-0 text-muted transition-transform duration-200",
+            open && "rotate-180",
+          )}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <ul
+          id={listboxId}
+          role="listbox"
+          className="absolute top-full left-0 z-50 mt-1 w-full rounded-xl border border-border bg-surface py-1 shadow-xl shadow-black/10 overflow-auto max-h-60"
+        >
+          {options.map((option) => {
+            const isSelected = option.value === value;
+            return (
+              <li
+                key={option.value}
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(option.value);
+                  setOpen(false);
+                }}
+                className={clsx(
+                  "flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors",
+                  isSelected
+                    ? "bg-brand/10 text-brand"
+                    : "text-foreground hover:bg-surface-hover",
+                )}
+              >
+                {option.icon && (
+                  <span className="[&>svg]:h-4 [&>svg]:w-4 shrink-0" aria-hidden="true">
+                    {option.icon}
+                  </span>
+                )}
+                <Text
+                  as="span"
+                  size={size === "sm" ? "xs" : "sm"}
+                  weight={isSelected ? "medium" : "normal"}
+                  className="flex-1"
+                >
+                  {option.label}
+                </Text>
+                {isSelected && (
+                  <CheckIcon className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+type NativeSelectSize = "sm" | "md" | "lg";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  selectSize?: SelectSize;
+  selectSize?: NativeSelectSize;
   error?: boolean;
 }
 
-const sizeStyles: Record<SelectSize, string> = {
+const nativeSizeStyles: Record<NativeSelectSize, string> = {
   sm: "h-8 text-xs px-2 pr-7",
   md: "h-10 text-sm px-3 pr-8",
   lg: "h-12 text-base px-4 pr-9",
@@ -32,7 +182,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         error
           ? "border-danger focus:ring-danger/50 focus:border-danger"
           : "border-border hover:border-muted",
-        sizeStyles[selectSize],
+        nativeSizeStyles[selectSize],
         className,
       )}
       {...props}

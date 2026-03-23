@@ -24,14 +24,15 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className="relative w-full">
       {icon && (
-        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted [&>svg]:h-4 [&>svg]:w-4">
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">
           {icon}
         </div>
       )}
       <input
         ref={ref}
+        aria-invalid={error || undefined}
         className={clsx(
-          "w-full rounded-lg border bg-surface text-foreground transition-colors",
+          "w-full rounded-xl border bg-surface-alt/50 text-foreground transition-colors",
           "placeholder:text-muted",
           "focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand",
           "disabled:opacity-50 disabled:cursor-not-allowed",

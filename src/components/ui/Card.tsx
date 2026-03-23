@@ -24,9 +24,8 @@ export function Card({
   return (
     <div
       className={clsx(
-        "rounded-xl border border-border bg-surface",
-        "transition-all duration-200",
-        hover && "hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5",
+        "rounded-2xl border border-border bg-surface shadow-sm",
+        hover && "hover:border-brand/20 hover:shadow-md hover:shadow-brand/5",
         paddingStyles[padding],
         className,
       )}
